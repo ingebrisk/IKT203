@@ -4,6 +4,7 @@
 
 
 struct TSong {
+    int songID;
     std::string artist;
     std::string title; 
     std::string year; 

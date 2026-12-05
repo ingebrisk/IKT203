@@ -5,21 +5,21 @@
 #include "song.h"
 #include "StructureReader.h"
 #include "node.h"
+#include "TSongList.h"
+#include "TMusicPlayer.h"
 using namespace std;
 
 
-/*bool ReadSongsTest(const int aIndex, const int aTotalCount,
-                   const std::string& aArtist, const std::string& aTitle,
-                   const std::string& aYear, const std::string& aGenre,
-                   const std::string& aSource)
-{
-    TSong* song = new TSong{aArtist, aTitle, aYear, aGenre, aSource};
-    cout << song-> artist<< " - " << song -> title << endl; 
-    delete song; 
-    return true;
-}*/ // helper function to check if i chould get out the songs
-
 int RunApp(int argc, char* argv[]) {
-    //ReadSongsFromFile(ReadSongsTest);
+
+
+    TMusicPlayer musicPlayer;
+
+    musicPlayer.LoadSongs();
+    cout << "Size of music player song list is: " << musicPlayer.SongListSize() << endl;
+
+    // musicplayer menue
+
+
     return 0;
 }
