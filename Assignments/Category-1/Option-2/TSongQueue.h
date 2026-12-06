@@ -1,0 +1,54 @@
+#pragma once
+
+// simmelar to TSongList. 
+class TSongQueue{
+private:
+    TSongNode* front; 
+    TSongNode* back; 
+    int size; 
+
+public: 
+
+    TSongQueue(){
+        front = new TSongNode(nullptr); // dummy node 
+        back = front;
+        size = 0; 
+    }
+
+    ~TSongQueue(){
+        TSongNode* current = front; 
+        while (current != nullptr){
+            TSongNode* nextNode = current->GetNext();           
+            delete current;                             
+            current = nextNode;
+        }
+    }
+
+    // the same as append in TSongList
+    void Enqueue(TSong* addSong){
+        TSongNode* newNode = new TSongNode(addSong);
+        front -> SetNext(newNode);
+        newNode -> SetPrev(back);
+        back = newNode;
+        size++;
+    }
+
+    TSong* Dequeue(){
+        if (back == front) return nullptr; 
+        
+        TSongNode* firstNode = front -> GetNext();
+        TSong* song = firstNode->GetSong(); 
+        if(firstNode == back){                      // if first node is the same as the back the queue, it is the last song. 
+            back = front; 
+        }
+        front -> SetNext(firstNode->GetNext());     // set next node,before removing the first node in a list (FIFO principles) 
+        delete firstNode; 
+        size--; 
+        return song; 
+    }
+
+
+};
+
+
+

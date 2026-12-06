@@ -7,6 +7,7 @@
 #include "node.h"
 #include "TSongList.h"
 #include "TMusicPlayer.h"
+#include "TSongQueue.h"
 using namespace std;
 
 void printSong(TSong* song){
@@ -22,7 +23,7 @@ int RunApp(int argc, char* argv[]) {
 
     musicPlayer.LoadSongs();
     cout << "Size of music player song list is: " << musicPlayer.SongListSize() << endl;
- 
+    bool showSong = true; 
     // musicplayer menue
     while (true){
         TSong* song = musicPlayer.GetSelectedSong();
@@ -33,24 +34,29 @@ int RunApp(int argc, char* argv[]) {
         //cin >> choice; 
         //cout << "playing: Song " << choice << " - " ;
 
-        printSong(song);
-
-        cout << "Scroll to the left (prev) with (a) and scroll to the right (next) with (d). q for quit" << endl;
+        
+        if (showSong == true){
+            printSong(song);
+        }
+        cout << "[a] prev, [d] next, [q] quit" << endl;
+         
         
         string scroll;
         cin >> scroll; 
 
+
         if(scroll == "a"){
             musicPlayer.SelectPrev();
+            showSong = true;
         }else if (scroll == "d"){
             musicPlayer.SelectNext();
+            showSong = true; 
         }else if (scroll == "q"){
             break; 
         }else{
-            cout << "Non valid input, still playing:  ";
+            cout << "Non valid input " << endl;
+            showSong = false; 
         }
-
-
         
     
         
