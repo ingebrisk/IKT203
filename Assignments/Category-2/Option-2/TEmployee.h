@@ -14,17 +14,15 @@ enum class EDepartment {
 };
 
 // Returns the display name of a department. The org chart is sorted alphabetically by this name, not by the enum value.
-inline std::string DepartmentToString(EDepartment aDepartment) {
-	switch (aDepartment) {
-	case EDepartment::Finance:    return "Finance";
-	case EDepartment::HR:         return "HR";
-	case EDepartment::IT:         return "IT";
-	case EDepartment::Legal:      return "Legal";
-	case EDepartment::Marketing:  return "Marketing";
-	case EDepartment::Operations: return "Operations";
-	case EDepartment::Sales:      return "Sales";
-	default:                      return "Unknown";
+// The names are stored once in a static array and returned by reference, so comparing departments
+// during sorting does not create a new std::string on every comparison.
+inline const std::string& DepartmentToString(EDepartment aDepartment) {
+	static const std::string names[] = { "Finance", "HR", "IT", "Legal", "Marketing", "Operations", "Sales", "Unknown" };
+	int index = static_cast<int>(aDepartment);
+	if (index < 0 || index > static_cast<int>(EDepartment::Count)) {
+		index = static_cast<int>(EDepartment::Count);	// "Unknown"
 	}
+	return names[index];
 }
 
 class TEmployee {
@@ -46,5 +44,5 @@ public:
 	const std::string& GetFirstName() const { return firstName; }
 	const std::string& GetLastName() const { return lastName; }
 	EDepartment GetDepartment() const { return department; }
-	std::string GetDepartmentName() const { return DepartmentToString(department); }
+	const std::string& GetDepartmentName() const { return DepartmentToString(department); }
 };
