@@ -156,4 +156,22 @@ public:
     TBankNode* GetHead(){
         return head;
     }
+
+	// Used by TSort: hands the whole node chain over and leaves this list empty.
+	// The caller is now responsible for the nodes. Time: O(1)
+	TBankNode* ReleaseNodes(){
+		TBankNode* chain = head;
+		head = nullptr;
+		tail = nullptr;
+		return chain;
+	}
+
+	// Used by TSort: takes ownership of a node chain (list must be empty). Time: O(n) to find the tail.
+	void AdoptNodes(TBankNode* aHead){
+		head = aHead;
+		tail = aHead;
+		while (tail != nullptr && tail->GetNext() != nullptr){
+			tail = tail->GetNext();
+		}
+	}
 };
