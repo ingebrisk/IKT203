@@ -36,6 +36,9 @@ public:
     }
 
     TSongNode* GetLast() const{
+        if(tail == head){
+            return nullptr;
+        }
         return tail;
     }
 

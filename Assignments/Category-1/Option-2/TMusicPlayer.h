@@ -47,7 +47,10 @@ public:
         }
     }
 
-
+    TSong* GetSelectedSong(){
+        if(selected==nullptr) return nullptr;
+        return selected->GetSong();
+    }
 
 };
 
