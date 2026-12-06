@@ -39,6 +39,7 @@ private:
 
 	// Fast and slow pointer. fast moves 2 steps, slow moves 1. When fast reaches the end, slow is in the middle.
 	// Cuts the chain in two and returns the head of the second half.
+    // Merge Sort helpers adapted from Submission 6 (sort.h): made generic with templates + FCompare<T>
 	// Time: O(n), Space: O(1)
 	TListNode<T>* SplitList(TListNode<T>* aHead) {
 		TListNode<T>* slow = aHead;
@@ -142,7 +143,8 @@ public:
 	bool OwnsData() const { return ownsData; }
 	const TListNode<T>* GetFirst() const { return head; }
 
-	/* MERGE SORT (linked list)
+	// Adapted from Submission 6 (sort.h): Sorts the list in place instead of returning a sorted copy
+    /* MERGE SORT (linked list)
 	 * Split the list in two halves (fast/slow pointers), sort each half recursively, merge the sorted halves.
 	 * Only the "next" pointers are changed. No node and no object is copied.
 	 * Time:  Best O(n log n), Average O(n log n), Worst O(n log n)

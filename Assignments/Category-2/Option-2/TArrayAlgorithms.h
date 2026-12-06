@@ -20,6 +20,7 @@ struct TSearchRange {
 template <typename T>
 class TArrayAlgorithms {
 private:
+    // Quick Sort helpers adapted from Submission 6 (sort.h): made generic with templates + FCompare<T>
 	static void Swap(T* aArray, int a, int b, TOperationSummary& aSummary) {
 		T temp = aArray[a];
 		aArray[a] = aArray[b];
@@ -66,6 +67,7 @@ private:
 
 	// Finds the FIRST (leftmost) index where aCompare(element, key) == 0, or -1.
 	// When a match is found we remember it and keep searching to the left.
+    // Adapted from Submission 6 (sort.h) BinarySearchRecursive: made generic, and finds the first match (duplicate names)
 	// Time: O(log n), Space: O(log n) recursion
 	static int FindFirstRecursive(T* aArray, int aLow, int aHigh, const T aKey, FCompare<T> aCompare, int aFoundIndex, TOperationSummary& aSummary) {
 		if (aLow > aHigh) {

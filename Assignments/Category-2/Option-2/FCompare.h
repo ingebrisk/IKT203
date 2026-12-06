@@ -5,6 +5,7 @@
 // Generic comparison callback (template type alias, as in Submission 1, Step 3).
 // Returns < 0 if a comes before b, 0 if they are equal, > 0 if a comes after b.
 // Used by Merge Sort, Quick Sort and Binary Search, so every algorithm can sort/search on any key.
+// Generic version of FCompareAccounts from Submission 6
 template <typename T>
 using FCompare = int (*)(const T a, const T b);
 
