@@ -229,8 +229,7 @@ public:
 	}
 
 	/* SELECTION SORT (linked list)
-	 * Same idea, but no indexes. Walk the unsorted chain to find the smallest node while
-	 * remembering the node BEFORE it, unlink it, and link it to the tail of the sorted chain.
+	 * Same idea, but no indexes. Walk the unsorted chain to find the smallest node while remembering the node BEFORE it, unlink it, and link it to the tail of the sorted chain.
 	 * Only pointers are changed, no node or account is copied during the sort.
 	 * Time:  Best O(n^2), Average O(n^2), Worst O(n^2)  (n(n-1)/2 comparisons)
 	 * Space: O(1) extra for the algorithm. O(n) for the new list nodes that are returned.
@@ -282,8 +281,7 @@ public:
 	}
 
 	/* BUBBLE SORT (array)
-	 * Repeatedly swaps neighbours that are in the wrong order; the largest element
-	 * "bubbles" to the end in every pass. Stops early if a pass makes no swaps.
+	 * Repeatedly swaps neighbours that are in the wrong order. The largest element "bubbles" to the end in every pass. Stops early if a pass makes no swaps.
 	 * Time:  Best O(n) (already sorted, one pass), Average O(n^2), Worst O(n^2) (reversed)
 	 *        Up to n(n-1)/2 swaps, which makes it the slowest of the simple sorts in practice.
 	 * Space: O(1) extra for the algorithm (in-place). O(n) for the returned copy.
@@ -312,8 +310,7 @@ public:
 	//// PART 3 - The Advanced Sorts O(n log n) ////
 
 	/* QUICK SORT (array)
-	 * Picks a pivot, partitions so smaller elements are left and the rest right,
-	 * then sorts both sides recursively.
+	 * Picks a pivot, partitions so smaller elements are left and the rest right, then sorts both sides recursively.
 	 * Time:  Best O(n log n), Average O(n log n),
 	 *        Worst O(n^2) (pivot is always the smallest/largest; unlikely with a middle pivot)
 	 * Space: O(log n) average for the recursion stack, O(n) worst case.
@@ -328,8 +325,7 @@ public:
 	}
 
 	/* MERGE SORT (linked list)
-	 * Splits the list in half (fast/slow pointer), sorts both halves recursively
-	 * and merges them by re-linking nodes.
+	 * Splits the list in half (fast/slow pointer), sorts both halves recursively and merges them by re-linking nodes.
 	 * Time:  Best O(n log n), Average O(n log n), Worst O(n log n) (always splits in half)
 	 * Space: O(log n) for the recursion stack. On a list the merge needs no extra buffer
 	 *        (an array version needs O(n)). O(n) for the returned list nodes. Stable.
@@ -369,8 +365,7 @@ public:
 	}
 
 	/* BINARY SEARCH (on the internal sorted array)
-	 * Compares the key with the middle element and throws away the half that cannot
-	 * contain it.
+	 * Compares the key with the middle element and throws away the half that cannot contain it.
 	 * Time:  Best O(1) (found in the middle), Average O(log n), Worst O(log n)
 	 * Space: O(log n) for the recursion stack (an iterative version would be O(1)).
 	 * aKey is an account that holds the value we look for (e.g. only the account number).

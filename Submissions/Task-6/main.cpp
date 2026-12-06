@@ -252,6 +252,6 @@ int main(){
 		     << setw(12) << binarySummary.comparisons << "  " << (linearFound == binaryFound ? "yes" : "NO") << endl;
 	}
 
-	delete[] accounts;		// only the pointer array; bankList deletes the accounts
+	delete[] accounts;		// only the pointer array. BankList deletes the accounts
 	return 0;
 }
