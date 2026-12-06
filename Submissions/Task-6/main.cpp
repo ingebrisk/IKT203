@@ -127,7 +127,7 @@ void PrintTableRow(string aName, OperationSummary aSummary, bool aSorted){
 
 // Runs all four algorithms with the same callback (fair comparison).
 void RunSortOff(TSort& aSort, string aTitle, FCompareAccounts aCompare){
-	cout << endl << "=== THE GREAT SORT-OFF: " << aTitle << " (" << ARRAY_SIZE << " accounts) ===" << endl;
+	cout << endl << "THE GREAT SORT-OFF: " << aTitle << " (" << ARRAY_SIZE << " accounts)" << endl;
 
 	OperationSummary selArray, selList, bubble, quick, merge;
 	TBankAccount** selArrayResult = aSort.SelectionSortArray(aCompare, selArray);
@@ -199,7 +199,7 @@ int main(){
 	PrintSortArray(accounts, 5);
 
 	// PART 5 //
-	cout << endl << "=== PART 5: INTEGRATED BINARY SEARCH ===" << endl;
+	cout << endl << "PART 5: INTEGRATED BINARY SEARCH" << endl;
 
 	// Guard test. Searching before anything is sorted must be refused.
 	OperationSummary guardSummary;
