@@ -1,11 +1,80 @@
 # README
 
-# short hot to 
-The `TSongNode` is built up in the same way as the linked list frim task 2 and 5 earlier in this course. 
+# OPTION 2 (ADVANCED): Music Player
+
+## What do it do? 
+
+The **Music Player** has one big library that was given to us inside the `..\..\Structure\list_songs.txt`. We were given a task to make a music player with one wish list and one main list. where the list was using FIFO (first in first out) principles and where wish list was prioritised. We also had a mission to make a stack that worked as history of what songs was played with LIFO (last in first out) principles. We also made a UX with a menue to use the **Music Player**.   
+
+# THE FILES
+
+## app.cpp
+**RESPONSIBILITY:** 
+- User interface (music player menu)
+- Reads keys and print songs.
+- ALL `cout` and `cin` is here (only writing and printint **SOC**).\ 
+**CHOICES:** 
+- use a `if` / `else if` checks, to check input from user. 
+- has an own functions for printing out song information to folow **DRY** principles. 
+
+## TSong.h
+**RESPONSIBILITY:** 
+- Defines what information a song contains. 
+**CHOICES:** 
+- `struct` since it only holds data. 
 
 
+## TSongNode.h 
+**RESPONSIBILITY:** 
+- Holds a pointer to one song and pointers to the next and previous node
+**Builds on:**
+- Task 2 :  `TMovieNode` (but without deleting the song in a destructor)
+**CHOICES:** 
+-  No destructor since the nodes does not own the songs, the Master library does. 
+- The same node is used by the list, queues and stack (**DRY**). 
 
-De fleste funksjonene mine som har pointers bruker dummy node, men `TSongStack` bruker ikke det siden den jobber bare med den ene siden og dummy node vill ikke gjøre det "enklere".  
+## TSongList.h
+**RESPONSIBILITY:** 
+- Master library (where all the songs are stored)
+    - The owner of the songs
+**Builds on:**
+- Task 2: `TMovieList` 
+**CHOICES:** 
+- A dummy node to avoid checking if list is empty every time a song is entered. 
+- destructure removes songs and nodes, since it is the master library.
+
+## TSongQueue.h
+**RESPONSIBILITY:** 
+- The wish- and main queue with FIFO principles.
+    - Enqueue, always adds new nodes to the back of the queue. 
+    - Dequeue, always removes nodes from the front. So the items that have been there longest go out first. 
+**Builds on:**
+-  Task 2: `TMovieList`
+    - without deleting content, only nodes. 
+    - just the back bone
+- Task 4: `TQueue`
+    - with nodes instead of fixed size arrays
+    - has enqueue and dequeue logic. 
+**CHOICES:** 
+- removes only the node not the song. 
+- own class that does not build on the `TSongList`. (as asked for in the assignment)
+
+## TSongStack.h
+**RESPONSIBILITY:** 
+- Listening history that follows LIFO (Last In First Out) principles. 
+    - Pop and Push to always take the first song and set the last lisened song on the top. 
+**Builds on:**
+- Task 4: `TStack`
+    - only with pointers and not fixed size arrays. 
+- Task 5: `TLinkedList`
+    - linked list with no dummy node. 
+**CHOICES:**
+-
+
+
+## TMusicPlayer.h
+
+
 
 
 
