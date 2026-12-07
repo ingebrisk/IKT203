@@ -1,7 +1,7 @@
 ## The Assignment "Menu"
 | Category | Standard Option (200 pts) | Advanced Option (300 pts) | Extra Credit |
 |---|---|---|---|
-| Cat 1: Lists, Stacks, Queues | Console Text Editor | Console Music Player | |
+| Cat 1: Lists, Stacks, Queues | Console Text Editor | $\color{green}{\textsf{Console Music Player}}$ | |
 | Cat 2: Sorting & Search | Cruise Ship Manifest | $\color{green}{\textsf{Combined Corporate Directory}}$ | +50 pts (additional Sort / Search) |
 | Cat 3: Trees | Employee Directory (BST/AVL) | Interpreted Calculator | +50 pts (RBT) <br> +50 pts (AVL Delete) |
 | Cat 4: Graphs | Data Center Network Monitor | Inter-city Logistics Router | +50 pts (Bellman-Ford) |
