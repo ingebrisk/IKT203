@@ -3,6 +3,7 @@
 #include "TSongList.h"
 #include "TSongQueue.h"
 #include "TSongStack.h"
+#include "TSong.h"
 
 class TMusicPlayer{
 private:
@@ -21,13 +22,17 @@ private:
 
     TSongQueue wishQueue;
 
-    // private function to reuse for different queues that uses FIFO
+    // private function to reuse for different queues that uses FIFO, to folow DRY principles. 
     void AddSongToQueue(TSongQueue& queue){
         TSong* selectedSong = GetSelectedSong();
         if(selectedSong == nullptr) return; 
         queue.Enqueue(selectedSong);
     }
 
+    TSongStack history; 
+
+    TSong* nowPlaying = nullptr; 
+     
 public:
 
     
@@ -73,6 +78,40 @@ public:
         AddSongToQueue(mainQueue);
     }
 
+    void PlayNext(){
+        // before new song playing put song in history
+        if (nowPlaying != nullptr) { history.Push(nowPlaying); }
+       
+        // check if the queues is empty
+        if(wishQueue.IsEmpty() && mainQueue.IsEmpty()){
+            nowPlaying = nullptr; 
+            return; 
+        }
+        
+        if(!wishQueue.IsEmpty()){
+            nowPlaying = wishQueue.Dequeue();   // if it is songs in wish queue play the first song 
+        }else{
+            nowPlaying = mainQueue.Dequeue();   // if wish is empthy, play next song from main queue
+        }
+        
+    }
 
+    void PlayPrevious(){
+        if(history.IsEmpty()) return;
+        else{
+            nowPlaying = history.Pop();
+        }
+    }
+
+    TSong* GetNowPlaying(){
+        return nowPlaying; 
+    }  
+    
+    void ViewHistory(FRecentPlayed seeSongs){
+        history.SeeHistory(seeSongs);
+    }
+
+
+    
 };
 

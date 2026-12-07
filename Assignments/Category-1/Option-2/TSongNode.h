@@ -1,4 +1,4 @@
-#pragma onces
+#pragma once
 #include "TSong.h"
 
 class TSongNode{

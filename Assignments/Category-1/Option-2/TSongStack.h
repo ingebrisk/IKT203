@@ -1,6 +1,9 @@
 #pragma once
 #include "TSongNode.h"
 
+
+typedef void (*FRecentPlayed)(TSong*);
+
 // LIFO, to remember played songs
 class TSongStack{
 private: 
@@ -47,6 +50,15 @@ public:
      bool IsEmpty(){
         if(front == nullptr) return true; 
         else return false; 
+    }
+
+    // simmelar to SearchFor function from task-2. whitout dummy node and criteria. 
+    void SeeHistory(FRecentPlayed see){
+        TSongNode* current = front; 
+        while (current != nullptr){
+            see(current -> GetSong()); 
+            current = current -> GetNext();
+        }        
     }
 
 

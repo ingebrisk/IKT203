@@ -24,19 +24,24 @@ int RunApp(int argc, char* argv[]) {
     // musicplayer menue
     while (true){
         TSong* song = musicPlayer.GetSelectedSong();
+        TSong* playing = musicPlayer.GetNowPlaying();
 
-        // implementation for later 
-        //cout << "Pick a song from 1 to "<< musicPlayer.SongListSize() << endl; 
-        //string choice; 
-        //cin >> choice; 
-        //cout << "playing: Song " << choice << " - " ;
-
-        
-        if (showSong == true){
-            printSong(song);
+        cout << "--------------------------------------------------------" << endl; 
+        cout << "SONG PLAYING:    ";
+        if (playing == nullptr){
+            cout << "   No song playing   " << endl;
+        }else{
+            printSong(playing);
         }
-        cout << "[a] prev, [d] next, [q] quit" << endl;
-         
+        cout << "SELECTED: ";
+        printSong(song);
+        cout << "------------------------ menue --------------------------" << endl;
+
+        cout << "[a] browse left, [d] browse right, [q] quit" << endl;
+        cout << "[w] add SELECTED to wish queue, [m] add SELECTED to main queue" << endl;
+        cout << "[n] play next, [p] play previous song, [h] see history" << endl; 
+        
+        
         
         string scroll;
         cin >> scroll; 
@@ -44,15 +49,26 @@ int RunApp(int argc, char* argv[]) {
 
         if(scroll == "a"){
             musicPlayer.SelectPrev();
-            showSong = true;
         }else if (scroll == "d"){
             musicPlayer.SelectNext();
-            showSong = true; 
         }else if (scroll == "q"){
             break; 
-        }else{
+        }else if (scroll == "w"){
+            musicPlayer.AddSongToWishQueue();
+            cout << "Is added to wish queue" << endl; 
+        }else if (scroll == "m"){
+            musicPlayer.AddSongToMainQueue();
+            cout << "Is added to main queue" << endl;
+        }else if (scroll == "p"){
+            musicPlayer.PlayPrevious(); 
+        }else if (scroll == "n"){
+            musicPlayer.PlayNext();
+        }else if(scroll == "h") {
+            cout << "---------- HISTORY --------- (last song played on the top)" << endl; 
+            musicPlayer.ViewHistory(printSong);
+        }
+        else{
             cout << "Non valid input " << endl;
-            showSong = false; 
         }
         
     
