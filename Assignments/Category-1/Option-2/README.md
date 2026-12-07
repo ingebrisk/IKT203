@@ -12,7 +12,8 @@ The **Music Player** has one big library that was given to us inside the `..\..\
 **RESPONSIBILITY:** 
 - User interface (music player menu)
 - Reads keys and print songs.
-- ALL `cout` and `cin` is here (only writing and printint **SOC**).\ 
+- ALL `cout` and `cin` is here (only writing and printint **SOC**).
+ 
 **CHOICES:** 
 - use a `if` / `else if` checks, to check input from user. 
 - has an own functions for printing out song information to folow **DRY** principles. 
@@ -20,6 +21,7 @@ The **Music Player** has one big library that was given to us inside the `..\..\
 ## TSong.h
 **RESPONSIBILITY:** 
 - Defines what information a song contains. 
+
 **CHOICES:** 
 - `struct` since it only holds data. 
 
@@ -27,8 +29,10 @@ The **Music Player** has one big library that was given to us inside the `..\..\
 ## TSongNode.h 
 **RESPONSIBILITY:** 
 - Holds a pointer to one song and pointers to the next and previous node
+
 **Builds on:**
 - Task 2 :  `TMovieNode` (but without deleting the song in a destructor)
+
 **CHOICES:** 
 -  No destructor since the nodes does not own the songs, the Master library does. 
 - The same node is used by the list, queues and stack (**DRY**). 
@@ -37,8 +41,10 @@ The **Music Player** has one big library that was given to us inside the `..\..\
 **RESPONSIBILITY:** 
 - Master library (where all the songs are stored)
     - The owner of the songs
+
 **Builds on:**
 - Task 2: `TMovieList` 
+
 **CHOICES:** 
 - A dummy node to avoid checking if list is empty every time a song is entered. 
 - destructure removes songs and nodes, since it is the master library.
@@ -48,6 +54,7 @@ The **Music Player** has one big library that was given to us inside the `..\..\
 - The wish- and main queue with FIFO principles.
     - Enqueue, always adds new nodes to the back of the queue. 
     - Dequeue, always removes nodes from the front. So the items that have been there longest go out first. 
+
 **Builds on:**
 -  Task 2: `TMovieList`
     - without deleting content, only nodes. 
@@ -55,6 +62,7 @@ The **Music Player** has one big library that was given to us inside the `..\..\
 - Task 4: `TQueue`
     - with nodes instead of fixed size arrays
     - has enqueue and dequeue logic. 
+
 **CHOICES:** 
 - removes only the node not the song. 
 - own class that does not build on the `TSongList`. (as asked for in the assignment)
@@ -63,11 +71,13 @@ The **Music Player** has one big library that was given to us inside the `..\..\
 **RESPONSIBILITY:** 
 - Listening history that follows LIFO (Last In First Out) principles. 
     - Pop and Push to always take the first song and set the last lisened song on the top. 
+
 **Builds on:**
 - Task 4: `TStack`
     - only with pointers and not fixed size arrays. 
 - Task 5: `TLinkedList`
     - linked list with no dummy node. 
+
 **CHOICES:**
 -
 
