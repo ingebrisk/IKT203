@@ -1,4 +1,8 @@
 #pragma once
+#include "StructureReader.h"
+#include "TSongList.h"
+#include "TSongQueue.h"
+#include "TSongStack.h"
 
 class TMusicPlayer{
 private:
@@ -11,7 +15,7 @@ private:
         return true;
     }
 
-    TSongNode* selected; 
+    TSongNode* selected = nullptr ; 
     
     TSongQueue mainQueue;
 

@@ -1,4 +1,5 @@
 #pragma once
+#include "TSongNode.h"
 
 // LIFO, to remember played songs
 class TSongStack{

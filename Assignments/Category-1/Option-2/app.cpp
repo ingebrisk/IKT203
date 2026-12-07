@@ -2,13 +2,9 @@
 
 #include <iostream> 
 #include "app.h"
-#include "song.h"
-#include "StructureReader.h"
-#include "node.h"
-#include "TSongList.h"
-#include "TSongQueue.h"
-#include "TSongStack.h"
+#include "TSong.h"
 #include "TMusicPlayer.h"
+
 using namespace std;
 
 void printSong(TSong* song){

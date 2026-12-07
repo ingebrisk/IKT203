@@ -1,5 +1,5 @@
-#pragma once
-
+#pragma onces
+#include "TSong.h"
 
 class TSongNode{
 private: 

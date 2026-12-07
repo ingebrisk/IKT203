@@ -1,4 +1,5 @@
 #pragma once
+#include "TSongNode.h"
 
 // simmelar to TSongList. 
 class TSongQueue{
@@ -28,14 +29,14 @@ public:
     // the same as append in TSongList
     void Enqueue(TSong* addSong){
         TSongNode* newNode = new TSongNode(addSong);
-        front -> SetNext(newNode);
+        back -> SetNext(newNode);
         newNode -> SetPrev(back);
         back = newNode;
         size++;
     }
 
     TSong* Dequeue(){
-        if (back == front) return nullptr; 
+        if (IsEmpty()) return nullptr; 
         
         TSongNode* firstNode = front -> GetNext();
         TSong* song = firstNode->GetSong(); 
@@ -46,6 +47,11 @@ public:
         delete firstNode; 
         size--; 
         return song; 
+    }
+
+    bool IsEmpty(){
+        if (back == front) return true; 
+        else return false; 
     }
 
 
