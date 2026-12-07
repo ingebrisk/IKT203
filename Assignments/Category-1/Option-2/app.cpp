@@ -6,8 +6,9 @@
 #include "StructureReader.h"
 #include "node.h"
 #include "TSongList.h"
-#include "TMusicPlayer.h"
 #include "TSongQueue.h"
+#include "TSongStack.h"
+#include "TMusicPlayer.h"
 using namespace std;
 
 void printSong(TSong* song){

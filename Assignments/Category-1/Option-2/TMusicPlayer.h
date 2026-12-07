@@ -13,7 +13,16 @@ private:
 
     TSongNode* selected; 
     
-    
+    TSongQueue mainQueue;
+
+    TSongQueue wishQueue;
+
+    // private function to reuse for different queues that uses FIFO
+    void AddSongToQueue(TSongQueue& queue){
+        TSong* selectedSong = GetSelectedSong();
+        if(selectedSong == nullptr) return; 
+        queue.Enqueue(selectedSong);
+    }
 
 public:
 
@@ -51,6 +60,15 @@ public:
         if(selected==nullptr) return nullptr;
         return selected->GetSong();
     }
+
+    void AddSongToWishQueue(){
+        AddSongToQueue(wishQueue);
+    }
+
+    void AddSongToMainQueue(){
+        AddSongToQueue(mainQueue);
+    }
+
 
 };
 

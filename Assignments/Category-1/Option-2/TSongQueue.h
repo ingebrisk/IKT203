@@ -15,6 +15,7 @@ public:
         size = 0; 
     }
 
+    // remove node not the song
     ~TSongQueue(){
         TSongNode* current = front; 
         while (current != nullptr){
@@ -41,7 +42,7 @@ public:
         if(firstNode == back){                      // if first node is the same as the back the queue, it is the last song. 
             back = front; 
         }
-        front -> SetNext(firstNode->GetNext());     // set next node,before removing the first node in a list (FIFO principles) 
+        front -> SetNext(firstNode->GetNext());     // set next node, before removing the first node in a list (FIFO principles) 
         delete firstNode; 
         size--; 
         return song; 
