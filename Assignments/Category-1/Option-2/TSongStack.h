@@ -11,12 +11,13 @@ private:
     int size = 0;  
 
 public:
-
+    // O(1)
     TSongStack(){
         front = nullptr; 
         size = 0; 
     }
 
+    // O(n)
     ~TSongStack(){
         TSongNode* current = front; 
         while (current != nullptr){
@@ -27,6 +28,7 @@ public:
     }
 
     // Add in front
+    // O(1)
     void Push(TSong* addSong){
         TSongNode* newNode = new TSongNode(addSong);
         newNode -> SetNext(front);                      // make new node with front as next node 
@@ -35,6 +37,7 @@ public:
     }
 
     // Remove from front, simmelar to deque from TSongQueue without dummy or keep track of back node
+    // O(1)
     TSong* Pop(){
         if( IsEmpty()) return nullptr; 
 
@@ -47,12 +50,14 @@ public:
         return song; 
     }
 
+    // O(1)
      bool IsEmpty(){
         if(front == nullptr) return true; 
         else return false; 
     }
 
     // simmelar to SearchFor function from task-2. whitout dummy node and criteria. 
+    // O(n) - visit every node once to show the lisening history (assuming it gets a function that is O(1), if function given is O(n) it is been O(n^2)). 
     void SeeHistory(FRecentPlayed see){
         TSongNode* current = front; 
         while (current != nullptr){

@@ -13,7 +13,7 @@ The **Music Player** has one big library that was given to us inside the `..\..\
 - User interface (music player menu)
 - Reads keys and print songs.
 - ALL `cout` and `cin` is here (only writing and printint **SOC**).
- 
+
 **CHOICES:** 
 - use a `if` / `else if` checks, to check input from user. 
 - has an own functions for printing out song information to folow **DRY** principles. 
@@ -70,19 +70,32 @@ The **Music Player** has one big library that was given to us inside the `..\..\
 ## TSongStack.h
 **RESPONSIBILITY:** 
 - Listening history that follows LIFO (Last In First Out) principles. 
-    - Pop and Push to always take the first song and set the last lisened song on the top. 
+    - Push puts the last played song on top, Pop takes the top song. 
 
 **Builds on:**
 - Task 4: `TStack`
     - only with pointers and not fixed size arrays. 
 - Task 5: `TLinkedList`
     - linked list with no dummy node. 
+- Task 2: `SearchFor`
+    - typedef function and callback for `SeeHistory`
+
 
 **CHOICES:**
--
+- Dummy node is not needed since Push whould always work even if the stack is empty. 
+- Pop and destructor do not remove songs only nodes. 
+- `SeeHistory` to walk through the nodes without changing them. as well as not printing anything (**SOC**)
 
 
 ## TMusicPlayer.h
+**RESPONSIBILITY:**
+- Where alle the files are connected together
+
+**Builds on:**
+ - The template in `StructureReader.h`
+
+
+**CHOICES:**
 
 
 

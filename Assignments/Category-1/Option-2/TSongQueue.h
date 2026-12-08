@@ -1,7 +1,7 @@
 #pragma once
 #include "TSongNode.h"
 
-// simmelar to TSongList. 
+// similar to TSongList. 
 class TSongQueue{
 private:
     TSongNode* front; 
@@ -9,7 +9,7 @@ private:
     int size; 
 
 public: 
-
+    // O(1)
     TSongQueue(){
         front = new TSongNode(nullptr); // dummy node 
         back = front;
@@ -17,6 +17,7 @@ public:
     }
 
     // remove node not the song
+    // O(n) - loops through once to delete the nodes in the queue
     ~TSongQueue(){
         TSongNode* current = front; 
         while (current != nullptr){
@@ -27,6 +28,7 @@ public:
     }
 
     // the same as append in TSongList
+    // O(1) - we know the back so we do not need to search for it, so only a fixed number of steps. 
     void Enqueue(TSong* addSong){
         TSongNode* newNode = new TSongNode(addSong);
         back -> SetNext(newNode);
@@ -35,6 +37,7 @@ public:
         size++;
     }
 
+    // O(1)
     TSong* Dequeue(){
         if (IsEmpty()) return nullptr; 
         
@@ -49,6 +52,7 @@ public:
         return song; 
     }
 
+    // O(1)
     bool IsEmpty(){
         if (back == front) return true; 
         else return false; 
