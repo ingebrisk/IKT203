@@ -2,7 +2,8 @@
 
 Option 2 is selected.
 
-The program starts an interactive calculator. The user defines variables with `set` and evaluates infix expressions with `calc`. Run with `--demo` (or type `demo`) to see every feature.
+The program starts an interactive calculator.
+Run with `--demo` (or type `demo`) to see every feature.
 
 ## Commands
 | Command | Example | What it does |
@@ -20,13 +21,11 @@ The program starts an interactive calculator. The user defines variables with `s
 | AVL tree (symbol table) | Variables: name → `double` value | `Insert`, `Search`, `GetHeight`, `GetBalanceFactor`, LL/RR/LR/RL rotations |
 | Binary expression tree | The parsed expression | Built by the parser, evaluated with a post-order traversal |
 
-Supported: numbers, `+ - * / ^`, parentheses, unary minus and the functions `ln`, `log` and `exp` (plus `sqrt`, `sin`, `cos`, `tan` and `abs`). The constants `pi` and `e` are predefined, the last result is stored in `ans`, and implicit multiplication like `2x` and `3(x + 1)` works.
+Supported: numbers, `+ - * / ^`, parentheses, unary minus and the functions `ln`, `log` and `exp` (plus `sqrt`, `sin`, `cos`, `tan` and `abs`). The constants `pi` and `e` are predefined.
 
 `^` is right-associative and binds tighter than unary minus, so `2^3^2 = 512` and `-2^2 = -4`.
 
 The parser uses the shunting-yard algorithm with an operator stack and an operand stack, building the tree directly. Variables are looked up with the symbol table's `Search` while parsing, so the tree's leaves hold numbers or variable values.
-
-Syntax and math errors (unmatched parentheses, undefined variables, division by zero) are reported with their position.
 
 ## Files
 | File | Purpose |
