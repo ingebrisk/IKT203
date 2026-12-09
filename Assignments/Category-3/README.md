@@ -2,7 +2,7 @@
 
 Option 2 is selected.
 
-The program starts an interactive calculator.
+The program starts an interactive calculator. 
 Run with `--demo` (or type `demo`) to see every feature.
 
 ## Commands
