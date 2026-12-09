@@ -92,7 +92,8 @@ void TCalculatorApp::HandleTree(const std::string& aArgument) {
     }
     try {
         expression.Build(aArgument, symbols);
-        out << "Expression tree (" << expression.GetNodeCount() << " nodes, height "
+        int nodeCount = expression.GetNodeCount();
+        out << "Expression tree (" << nodeCount << (nodeCount == 1 ? " node" : " nodes") << ", height "
             << expression.GetHeight() << "):\n";
         expression.Print(out);
         out << "Pre-order  (prefix):  " << expression.ToPrefix() << std::endl
