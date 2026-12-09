@@ -92,7 +92,8 @@ void TCalculatorApp::HandleTree(const std::string& aArgument) {
     }
     try {
         expression.Build(aArgument, symbols);
-        out << "Expression tree (" << expression.GetNodeCount() << " nodes, height "
+        int nodeCount = expression.GetNodeCount();
+        out << "Expression tree (" << nodeCount << (nodeCount == 1 ? " node" : " nodes") << ", height "
             << expression.GetHeight() << "):\n";
         expression.Print(out);
         out << "Pre-order  (prefix):  " << expression.ToPrefix() << std::endl
@@ -132,7 +133,7 @@ bool TCalculatorApp::ExecuteCommand(const std::string& aLine) {
 }
 
 void TCalculatorApp::Run() {
-    out << "=== Interpreted Calculator (AVL symbol table + binary expression tree) ===\n";
+    out << "\n Interpreted Calculator (AVL symbol table + binary expression tree) \n";
     PrintHelp();
 
     std::string line;
@@ -176,10 +177,10 @@ void TCalculatorApp::RunDemo() {
         "calc 4 $ 2",
     };
 
-    out << "\n=============== DEMO ===============\n";
+    out << "\n================ DEMO ================\n";
     for (const char* command : script) {
         out << "\n>> " << command << std::endl;
         ExecuteCommand(command);
     }
-    out << "\n============= END DEMO =============\n";
+    out << "\n============== END DEMO ==============\n";
 }
