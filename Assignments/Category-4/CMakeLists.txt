@@ -1,5 +1,5 @@
 # "ON" = build Option 1, "OFF" = build Option 2.
-option(BUILD_CATEGORY_4_OPTION_1 "Build Assignment-Category 2 Option 1 (Standard)" ON)
+option(BUILD_CATEGORY_4_OPTION_1 "Build Assignment-Category 2 Option 1 (Standard)" OFF)
 
 add_executable(Category-4
     
