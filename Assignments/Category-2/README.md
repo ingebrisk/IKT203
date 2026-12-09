@@ -1,6 +1,6 @@
 # Category 2 – Option 2: Combined Corporate Directory
 
-Option 2 is selected in `Category-2/CMakeLists.txt` (`BUILD_CATEGORY_2_OPTION_1` = `OFF`).
+Option 2 is selected.
 
 The program loads all names from `list_names.txt` with `ReadNamesFromFile`, runs the three tasks, prints a performance summary and opens a menu.
 
