@@ -19,6 +19,17 @@ bool EdgeReader(const int aIndex, const int aTotalCount, const std::string& aFro
 	return true; 
 }
 
+void printVertex(TVertex* v){
+	if (v == nullptr)return; 
+	cout << v->name << endl; 
+	TEdge* current = v->edges; 
+	while(current != nullptr){
+		cout<< "-> " << current->destination->name << " (" << current->weight<< ")" << endl; 
+		current = current->next;
+	}
+
+}
+
 int RunApp(int argc, char* argv[]) {
 	TGraph  esportNetwork; 
 	graph = &esportNetwork; 
@@ -29,6 +40,8 @@ int RunApp(int argc, char* argv[]) {
 	ReadGraphFromFile(GraphEsportGlobalFilePath, NodeReader, EdgeReader);
 	
 	cout << "the size of the Graph is: " << graph->GetSize() << endl;
+
+	esportNetwork.SeeGraph(printVertex);
 	
 
 	return 0;

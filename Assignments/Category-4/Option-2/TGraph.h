@@ -2,6 +2,7 @@
 
 #include "TVertex.h"
 
+typedef void (*FGraph)(TVertex*);
 
 class TGraph{
 private: 
@@ -24,16 +25,16 @@ public:
             TEdge* currentEdge = currentVertex->edges;   
             while (currentEdge != nullptr){
                 TEdge* nextEdge = currentEdge->next;           
-                delete currentVertex;                             
+                delete currentEdge;                             
                 currentEdge = nextEdge;
             }                           
-            delete currentEdge;
+            delete currentVertex;
             currentVertex = nextVertex;
         }   
     }
 
     // simmelar to SearchFor in task-2, without callback 
-    TVertex* FindVertex(std::string aName){
+    TVertex* FindVertex(const std::string& aName){
         TVertex* current = head; 
         while ( current != nullptr){
              if ( current->name == aName) {             
@@ -69,6 +70,14 @@ public:
 
     int GetSize() const{
         return size;
+    }
+
+    void SeeGraph(FGraph see){
+        TVertex* current = head; 
+        while(current != nullptr){
+            see(current);
+            current = current -> next;
+        }
     }
 
 };
