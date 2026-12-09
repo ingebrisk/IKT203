@@ -67,6 +67,10 @@ public:
         fromVertex->edges = newEdge;
     }
 
+    int GetSize() const{
+        return size;
+    }
+
 };
 
 
