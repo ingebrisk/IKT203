@@ -31,8 +31,8 @@ Syntax and math errors (unmatched parentheses, undefined variables, division by 
 ## Files
 | File | Purpose |
 |---|---|
-| `app.cpp` | Starts the calculator (interactive or `--demo`) |
-| `TCalculatorApp.h/.cpp` | Console UI (commands, input, printing) |
+| `app.cpp` | Starts the calculator |
+| `TCalculatorApp.h/.cpp` | Console UI |
 | `TAVLTree.h` | Template AVL tree with rotations and an in-order traversal callback |
 | `TSymbolTable.h/.cpp` | Symbol table that wraps `TAVLTree<std::string, TVariable>` |
 | `TVariable.h` | `TVariable` class (name and value) |
@@ -40,7 +40,7 @@ Syntax and math errors (unmatched parentheses, undefined variables, division by 
 | `TTokenizer.h/.cpp` | Splits the input string into a queue of tokens |
 | `TExpressionParser.h/.cpp` | Shunting-yard parser that builds the expression tree |
 | `TExpressionNode.h` | `TExpressionNode` class and `ENodeType` enum |
-| `TExpressionTree.h/.cpp` | Owns the tree, evaluates it (post-order) and prints the traversals |
+| `TExpressionTree.h/.cpp` | Owns the tree, evaluates it and prints the traversals |
 | `TMathOperations.h/.cpp` | Precedence, associativity and how each operator/function is calculated |
 | `TCalculatorError.h` | Exception class for syntax and math errors |
 | `TStack.h` / `TQueue.h` | Template linked-list stack and queue |
