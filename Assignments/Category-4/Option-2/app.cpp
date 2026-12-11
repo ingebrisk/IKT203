@@ -1,48 +1,16 @@
-// Option 2 (Advanced): 
+// app.cpp : Category 4, Option 2 (Advanced): Global Broadcast Multicast Router (Dijkstra's).
 
-#include <iostream>
+#include <string>
 #include "app.h"
-#include "StructureReader.h"
-#include "TGraph.h"
-
-using namespace std;
-
-static TGraph* graph = nullptr; 
-
-bool NodeReader (const int aIndex, const int aTotalCount, const std::string& aNode){
-	graph->AddVertex(aNode);
-	return true; 
-}
-
-bool EdgeReader(const int aIndex, const int aTotalCount, const std::string& aFromNode, const std::string& aToNode, float aWeight){
-	graph->AddEdge(aFromNode, aToNode, aWeight);
-	return true; 
-}
-
-void printVertex(TVertex* v){
-	if (v == nullptr)return; 
-	cout << v->name << endl; 
-	TEdge* current = v->edges; 
-	while(current != nullptr){
-		cout<< "-> " << current->destination->name << " (" << current->weight<< ")" << endl; 
-		current = current->next;
-	}
-
-}
+#include "TRouterApp.h"
 
 int RunApp(int argc, char* argv[]) {
-	TGraph  esportNetwork; 
-	graph = &esportNetwork; 
+	TRouterApp router;
 
-	// Uses functions from StructureReader.h
-	// and paramters : inline const std::string GraphEsportGlobalFilePath = std::string(STRUCTURE_DIR) + "/graph_esport_global.txt";
+	// Run with --demo to see every feature without typing.
+	if (argc > 1 && std::string(argv[1]) == "--demo") {
+		return router.RunDemo();
+	}
 
-	ReadGraphFromFile(GraphEsportGlobalFilePath, NodeReader, EdgeReader);
-	
-	cout << "the size of the Graph is: " << graph->GetSize() << endl;
-
-	esportNetwork.SeeGraph(printVertex);
-	
-
-	return 0;
+	return router.Run();
 }
