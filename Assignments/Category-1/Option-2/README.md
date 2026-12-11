@@ -89,16 +89,20 @@ The **Music Player** has one big library that was given to us inside the `..\..\
 
 ## TMusicPlayer.h
 **RESPONSIBILITY:**
-- Where alle the files are connected together
+- Where all the files are connected together
+- defining the master library, mainqueue and wishqueue
 
 **Builds on:**
  - The template in `StructureReader.h`
 
-
 **CHOICES:**
+- `AddSongToQueue` to avoid repeating code (**DRY**)
+- Implementing wrap around when we reach the last song in the list. 
+- used `TSongNode` for selected to get **O(1)** instead of **O(n)** when goint to the next song. Since `TSong` do not know where the song is in the list. 
 
 
-
-
+# MEMORY
+- `TSongList` owns all the songs as a master library. 
+- The queues and stacks only holds pointers to this list, they do not own any of the content.  
 
 

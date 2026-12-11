@@ -94,7 +94,7 @@ public:
         // before new song playing put song in history
         if (nowPlaying != nullptr) { history.Push(nowPlaying); }
        
-        // check if the queues is empty
+        // check if the queues is empty, if empty stop playing songs. 
         if(wishQueue.IsEmpty() && mainQueue.IsEmpty()){
             nowPlaying = nullptr; 
             return; 
@@ -110,9 +110,9 @@ public:
 
     // Time: O(1), Space: O(1)
     void PlayPrevious(){
-        if(history.IsEmpty()) return;
+        if(history.IsEmpty()) return;       // if history is empty, nothing happens
         else{
-            nowPlaying = history.Pop();
+            nowPlaying = history.Pop();     // else play the last played music (LIFO)
         }
     }
 
