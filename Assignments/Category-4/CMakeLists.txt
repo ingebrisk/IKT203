@@ -22,6 +22,20 @@ else()
       PRIVATE
         "Option-2/app.cpp"
         "Option-2/app.h"
+        "Option-2/TRouterApp.cpp"
+        "Option-2/TRouterApp.h"
+        "Option-2/TGraphLoader.cpp"
+        "Option-2/TGraphLoader.h"
+        "Option-2/TGraph.cpp"
+        "Option-2/TGraph.h"
+        "Option-2/TVertex.cpp"
+        "Option-2/TVertex.h"
+        "Option-2/TEdge.h"
+        "Option-2/TMinHeap.h"
+        "Option-2/TDijkstra.cpp"
+        "Option-2/TDijkstra.h"
+        "Option-2/TRoutingTable.cpp"
+        "Option-2/TRoutingTable.h"
     )
     target_compile_definitions(Category-4 PRIVATE "CATEGORY_4_OPTION=2")
 endif()
