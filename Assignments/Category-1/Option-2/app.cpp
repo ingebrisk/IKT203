@@ -7,6 +7,7 @@
 
 using namespace std;
 
+// Time: O(1), Space: O(1)
 void printSong(TSong* song){
     if(song == nullptr){return;};
     cout << song->artist << " - " << song->title << endl;
