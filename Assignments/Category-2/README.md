@@ -4,15 +4,15 @@ Option 2 is selected.
 
 The program loads all names from `list_names.txt` with `ReadNamesFromFile`, runs the three tasks, prints a performance summary and opens a menu.
 
-## Tasks
-| Task | Algorithm | Data | Sort key |
-|---|---|---|---|
-| 1. Master Roll Call | Merge Sort | Master linked list | Last name, first name |
-| 2. Organizational Chart | Quick Sort (in-place) | Master array | Department, last name, first name |
-| 3. Employee Lookup | Binary Search | New array copied from the sorted list | Last name, first name (user input) |
-| Extra: Department Lookup | Binary range search | Master array | Department |
-
-Name lookups are case-insensitive. Binary Search returns the first match, so employees with duplicate names are all shown.
+## Menu
+| Choice | What it does |
+|---|---|
+| `1` | Master Roll Call. Shows the merge-sorted linked list. Asks how many employees to show |
+| `2` | Organizational Chart. Shows the quick-sorted array grouped by department. Asks how many employees to show per department |
+| `3` | Employee Lookup. Asks for a last name and a first name, finds them with Binary Search and compares the cost with a Linear Search |
+| `4` | Department Lookup. Lists the departments, then shows everyone in the chosen one with a binary range search |
+| `5` | Performance summary. Comparisons, swaps/re-links and time for both sorts, and whether both arrays are sorted correctly |
+| `0` | Exits |
 
 ## Files
 | File | Purpose |
