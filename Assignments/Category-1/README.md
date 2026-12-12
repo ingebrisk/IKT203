@@ -1,4 +1,4 @@
-# Category 1 – Option 2: Music Player
+# Category 1 – Option 2: Console Music Player
 
 Option 2 is selected.
 

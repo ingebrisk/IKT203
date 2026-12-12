@@ -1,8 +1,8 @@
-# Category 4 – Option 2: Global Broadcast Multicast Router (Dijkstra's)
+# Category 4 – Option 2: Inter-city Logistics Router
 
 Option 2 is selected.
 
-The program loads `graph_esport_global.txt` (a directed, weighted graph) and opens an interactive menu.
+The program loads `graph_esport_global.txt` and opens an interactive menu.
 Run with `--demo` (or choose `6` in the menu) to see every feature without typing.
 
 ## Menu
