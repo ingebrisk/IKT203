@@ -35,6 +35,10 @@ private:
 
     TSongStack history; 
 
+    // Songs that were playing when the user pressed "Play Previous".
+    // Without this stack the current song would be overwritten and lost.
+    TSongStack forward;
+
     TSong* nowPlaying = nullptr; 
      
 public:
@@ -111,9 +115,25 @@ public:
     // Time: O(1), Space: O(1)
     void PlayPrevious(){
         if(history.IsEmpty()) return;       // if history is empty, nothing happens
-        else{
-            nowPlaying = history.Pop();     // else play the last played music (LIFO)
-        }
+
+        // Keep the current song so it is not lost. It cannot go on the history stack, because then Pop() would just return the same song again.
+        if(nowPlaying != nullptr) { forward.Push(nowPlaying); }
+
+        nowPlaying = history.Pop();         // play the last played music (LIFO)
+    }
+
+    // Undo a "Play Previous". Go back to the song that was playing before.
+    // Time: O(1), Space: O(1)
+    void PlayForward(){
+        if(forward.IsEmpty()) return;       // nothing to go forward to
+
+        if(nowPlaying != nullptr) { history.Push(nowPlaying); }   // the current song is skipped -> history
+        nowPlaying = forward.Pop();
+    }
+
+    // Time: O(1), Space: O(1)
+    bool CanPlayForward(){
+        return !forward.IsEmpty();
     }
 
     // Time: O(1), Space: O(1)
@@ -125,6 +145,12 @@ public:
     // Space: O(1)
     void ViewHistory(FRecentPlayed seeSongs){
         history.SeeHistory(seeSongs);
+    }
+
+    // Songs you can return to with "Play Forward" (next one on the top)
+    // Time: O(n), Space: O(1)
+    void ViewForward(FRecentPlayed seeSongs){
+        forward.SeeHistory(seeSongs);
     }
 
 

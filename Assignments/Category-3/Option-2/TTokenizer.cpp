@@ -4,11 +4,27 @@
 #include "TMathOperations.h"
 #include "TCalculatorError.h"
 #include <cctype>
+#include <cerrno>
+#include <cmath>
+#include <cstdlib>
 
 namespace {
     bool IsNameStart(char c) { return std::isalpha(static_cast<unsigned char>(c)) || c == '_'; }
     bool IsNameChar(char c) { return std::isalnum(static_cast<unsigned char>(c)) || c == '_'; }
     bool IsDigit(char c) { return std::isdigit(static_cast<unsigned char>(c)) != 0; }
+
+    // Converts the text of a number to a double without throwing standard exceptions.
+    // Very small values that underflow are accepted (they become 0 or close to 0).
+    // Time: O(k) for k digits, Space: O(1)
+    double ParseNumber(const std::string& aText, int aPosition) {
+        errno = 0;
+        double value = std::strtod(aText.c_str(), nullptr);
+        if (errno == ERANGE && std::isinf(value)) {
+            throw TCalculatorError("Math error: number at position " + std::to_string(aPosition + 1)
+                + " is too large (the limit is about 1.8e308)");
+        }
+        return value;
+    }
 
     // Tokens that can end an operand. A number, a variable or a closing parenthesis.
     bool EndsOperand(const TToken* aToken) {
@@ -85,7 +101,7 @@ void TTokenizer::Tokenize(const std::string& aExpression, TQueue<TToken*>& aOutT
                 }
                 std::string text = aExpression.substr(start, i - start);
                 if (text == ".") throw TCalculatorError("Syntax error: invalid number at position " + std::to_string(start + 1));
-                AddToken(aOutTokens, previous, new TToken(ETokenType::NUMBER, text, start, std::stod(text)));
+                AddToken(aOutTokens, previous, new TToken(ETokenType::NUMBER, text, start, ParseNumber(text, start)));
             }
             else if (IsNameStart(c)) {
                 // Variable or function name
