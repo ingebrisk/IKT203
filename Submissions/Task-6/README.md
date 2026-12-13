@@ -29,5 +29,4 @@ The same accounts searched for by account number. Linear search is `FindAccountB
 
 ### Separation of Concerns
 `TSort` never prints anything. `BinarySearch()` returns the account (or `nullptr`) and sets an `EBinarySearchStatus`
-(`Found`, `NotFound`, `NotSorted` or `WrongCriteria`). `main.cpp` reads the status and decides which message to show,
-so all console output stays in main.
+(`Found`, `NotFound`, `NotSorted` or `WrongCriteria`). `main.cpp` reads the status and decides which message to show. All console output stays in main.
