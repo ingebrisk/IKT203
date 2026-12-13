@@ -26,3 +26,8 @@ The same accounts searched for by account number. Linear search is `FindAccountB
 | Middle (index 2500) | 2501 | 12 |
 | Late (index 4990) | 4991 | 8 |
 | Not existing | 5000 | 13 |
+
+### Separation of Concerns
+`TSort` never prints anything. `BinarySearch()` returns the account (or `nullptr`) and sets an `EBinarySearchStatus`
+(`Found`, `NotFound`, `NotSorted` or `WrongCriteria`). `main.cpp` reads the status and decides which message to show,
+so all console output stays in main.

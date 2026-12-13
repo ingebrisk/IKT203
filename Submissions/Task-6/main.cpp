@@ -156,6 +156,21 @@ void RunSortOff(TSort& aSort, string aTitle, FCompareAccounts aCompare){
 	delete mergeResult;
 }
 
+// UI side of TSort::BinarySearch(): turns the status into a message for the user.
+// Returns true if the search actually ran (Found or NotFound).
+bool ReportBinarySearchStatus(EBinarySearchStatus aStatus){
+	switch (aStatus){
+	case EBinarySearchStatus::NotSorted:
+		cout << "BinarySearch refused: the array is not sorted. Call a SortArrayBy...() method first." << endl;
+		return false;
+	case EBinarySearchStatus::WrongCriteria:
+		cout << "BinarySearch refused: the array is sorted by a different criteria than the callback." << endl;
+		return false;
+	default:
+		return true;
+	}
+}
+
 int main(){
 	srand(RANDOM_SEED);
 	TLinkedList bankList(true);		// owns the accounts
@@ -204,14 +219,18 @@ int main(){
 	// Guard test. Searching before anything is sorted must be refused.
 	OperationSummary guardSummary;
 	TBankAccount guardKey("", "", "0000.00.00000", EBankAccountType::Checking, 0);
-	sort.BinarySearch(&guardKey, CompareAccountsNumber, guardSummary);
+	EBinarySearchStatus guardStatus;
+	sort.BinarySearch(&guardKey, CompareAccountsNumber, guardSummary, guardStatus);
+	ReportBinarySearchStatus(guardStatus);
 
 	// Demo by last name
 	OperationSummary sortNameSummary;
 	sort.SortArrayByLastName(CompareAccountsName, sortNameSummary);
 	TBankAccount nameKey("", "Nordmann", "", EBankAccountType::Checking, 0);
 	OperationSummary nameSearchSummary;
-	TBankAccount* nameFound = sort.BinarySearch(&nameKey, CompareAccountsName, nameSearchSummary);
+	EBinarySearchStatus nameStatus;
+	TBankAccount* nameFound = sort.BinarySearch(&nameKey, CompareAccountsName, nameSearchSummary, nameStatus);
+	ReportBinarySearchStatus(nameStatus);
 	cout << "Binary search for last name 'Nordmann': ";
 	if (nameFound != nullptr){
 		cout << nameFound->GetOwnerFirstName() << " " << nameFound->GetOwnerLastName() << " (" << nameFound->GetAccountNumber() << ")";
@@ -222,7 +241,9 @@ int main(){
 
 	// Guard test. Callback does not match the sort criteria
 	OperationSummary wrongSummary;
-	sort.BinarySearch(&nameKey, CompareAccountsBalance, wrongSummary);
+	EBinarySearchStatus wrongStatus;
+	sort.BinarySearch(&nameKey, CompareAccountsBalance, wrongSummary, wrongStatus);
+	ReportBinarySearchStatus(wrongStatus);
 
 	// Linear vs Binary. Search for the SAME accounts by their unique account number
 	OperationSummary sortNumberSummary;
@@ -246,7 +267,9 @@ int main(){
 
 		TBankAccount key("", "", targetNumbers[i], EBankAccountType::Checking, 0);
 		OperationSummary binarySummary;
-		TBankAccount* binaryFound = sort.BinarySearch(&key, CompareAccountsNumber, binarySummary);
+		EBinarySearchStatus binaryStatus;
+		TBankAccount* binaryFound = sort.BinarySearch(&key, CompareAccountsNumber, binarySummary, binaryStatus);
+		ReportBinarySearchStatus(binaryStatus);
 
 		cout << left << setw(22) << targetNames[i] << setw(16) << targetNumbers[i] << right << setw(12) << linearSummary.comparisons
 		     << setw(12) << binarySummary.comparisons << "  " << (linearFound == binaryFound ? "yes" : "NO") << endl;

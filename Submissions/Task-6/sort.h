@@ -1,5 +1,4 @@
 #pragma once
-#include <iostream>
 #include <string>
 #include <cstdlib>
 #include <chrono>
@@ -12,6 +11,15 @@ using namespace std;
 
 // Returns < 0 if a comes before b, 0 if equal, > 0 if a comes after b.
 typedef int (*FCompareAccounts)(TBankAccount* a, TBankAccount* b);
+
+// Result of TSort::BinarySearch(). TSort only reports what happened.
+// The UI (main.cpp) decides what to print. This keeps console output out of the sorting engine.
+enum class EBinarySearchStatus {
+	Found,			// the key was found
+	NotFound,		// the search ran, but the key is not in the array
+	NotSorted,		// refused: no SortArrayBy...() method has been called yet
+	WrongCriteria	// refused: the callback is not the one the array was sorted with
+};
 
 struct OperationSummary {
 	long long comparisons = 0;
@@ -371,18 +379,21 @@ public:
 	 * aKey is an account that holds the value we look for (e.g. only the account number).
 	 * The callback must be the same one the array was sorted with, otherwise the "throw away half" logic is wrong.
 	 */
-	TBankAccount* BinarySearch(TBankAccount* aKey, FCompareAccounts aCompare, OperationSummary& aSummary){
+	// aStatus tells the caller why nullptr was returned.
+	// The class prints nothing: the caller handles the message.
+	TBankAccount* BinarySearch(TBankAccount* aKey, FCompareAccounts aCompare, OperationSummary& aSummary, EBinarySearchStatus& aStatus){
 		if (!isArraySorted || sortedArray == nullptr){
-			cout << "BinarySearch: the array is not sorted. Call a SortArrayBy...() method first." << endl;
+			aStatus = EBinarySearchStatus::NotSorted;
 			return nullptr;
 		}
 		if (aCompare != sortedWith){
-			cout << "BinarySearch: the array is sorted by a different criteria than the callback." << endl;
+			aStatus = EBinarySearchStatus::WrongCriteria;
 			return nullptr;
 		}
 		TTimer::time_point start = TTimer::now();
 		TBankAccount* found = BinarySearchRecursive(aKey, 0, arraySize - 1, aCompare, aSummary);
 		aSummary.timeSpentMs = ElapsedMs(start);
+		aStatus = (found != nullptr) ? EBinarySearchStatus::Found : EBinarySearchStatus::NotFound;
 		return found;
 	}
 };
